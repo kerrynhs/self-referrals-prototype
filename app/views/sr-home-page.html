@@ -1,0 +1,129 @@
+{% extends "layout.html" %}
+
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "inset-text/macro.njk" import insetText %}
+{% from "card/macro.njk" import card %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+{% set dummyNhsNumber = "999 123 4567" %}
+
+{% block beforeContent %}
+  {{ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "#",
+        text: "Referrals"
+      },
+      {
+        href: "#",
+        text: "Self referrals"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+
+      <h1 class="nhsuk-heading-xl">Manage your self-referrals</h1>
+      <p>Provider organisation: CHAPELTOWN INTEGRATED CARE BOARD (ICB-CT01)</p>
+      <p>You can only manage self-referrals in your provider organisation.</p>
+
+      <hr>
+
+      <!-- <ul class="nhsuk-grid-row nhsuk-card-group">
+        <li class="nhsuk-grid-column-one-third nhsuk-card-group__item">
+          {% call card({
+            heading: {
+              text: "120",
+              visuallyHiddenText: "Total open referrals left to triage",
+              classes: "nhsuk-u-font-size-64 nhsuk-u-margin-bottom-1"
+            },
+            clickable: true
+          }) %}
+            <a href="#/applicants" class="nhsuk-card__link">Total open referrals left to triage</a>
+          {% endcall %}
+        </li>
+      </ul> -->
+
+      {% set cardDescriptionHtml %}
+        <h1 class="nhsuk-u-font-size-64 nhsuk-u-margin-bottom-1">120<br />
+      {% endset %}
+
+      {% set cardDescriptionHtml2 %}
+        <h1 class="nhsuk-u-font-size-64 nhsuk-u-margin-bottom-1">11<br />
+      {% endset %}
+
+      {% set cardDescriptionHtml3 %}
+        <h1 class="nhsuk-u-font-size-64 nhsuk-u-margin-bottom-1">5<br />
+      {% endset %}
+
+      {% set cardDescriptionHtml4 %}
+        <h1 class="nhsuk-u-font-size-64 nhsuk-u-margin-bottom-1">54<br />
+      {% endset %}
+
+      <ul class="nhsuk-grid-row nhsuk-card-group">
+        <li class="nhsuk-grid-column-one-third nhsuk-card-group__item">
+          {{ card({
+            heading: {
+              text: "Total self-referrals awaiting triage",
+              size: "m"
+            },
+            description: {
+              html: cardDescriptionHtml
+            },
+            href: "/open-sr-worklist.html",
+            clickable: false
+          }) }}
+        </li>
+        <li class="nhsuk-grid-column-one-third nhsuk-card-group__item">
+          {{ card({
+            heading: {
+              text: "New self-referrals received today",
+              size: "m"
+            },
+            description: {
+              html: cardDescriptionHtml2
+            },
+            href: "/#",
+            clickable: false
+          }) }}
+        </li>
+        <li class="nhsuk-grid-column-one-third nhsuk-card-group__item">
+          {{ card({
+            heading: {
+              text: "Self-referrals with new updates",
+              size: "m"
+            },
+            description: {
+              html: cardDescriptionHtml3
+            },
+            href: "/#",
+            clickable: false
+          }) }}
+        </li>
+        <li class="nhsuk-grid-column-one-third nhsuk-card-group__item">
+          {{ card({
+            heading: {
+              text: "Closed self-referrals",
+              size: "m"
+            },
+            description: {
+              html: cardDescriptionHtml4
+            },
+            href: "/#",
+            clickable: false
+          }) }}
+        </li>
+      </ul>
+      
+    </div>
+  </div>
+{% endblock %}

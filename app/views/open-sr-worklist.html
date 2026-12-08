@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "inset-text/macro.njk" import insetText %}
+{% from "card/macro.njk" import card %}
+{% from "tables/macro.njk" import table %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+{% set dummyNhsNumber = "999 123 4567" %}
+
+{% block beforeContent %}
+  {{ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "#",
+        text: "Referrals"
+      },
+      {
+        href: "#",
+        text: "Self referrals"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+
+      <h1 class="nhsuk-heading-xl">Open self-referrals</h1>
+      <p>Provider organisation: CHAPELTOWN INTEGRATED CARE BOARD (ICB-CT01)</p>
+      <p>You can only manage self-referrals in your provider organisation.</p>
+
+      <hr>
+
+      {{ table({
+        firstCellIsHeader: true,
+        head: [
+          {
+            text: "Referral reference number",
+            sort: true
+          },
+          {
+            text: "Patient name"
+          },
+          {
+            text: "NHS number"
+          },
+          {
+            text: "Priority",
+            sort: true
+          },
+          {
+            text: "Assigned clinician",
+            sort: true
+          },
+          {
+            text: "Date received",
+            align: "right",
+            sort: true,
+            sortNext: "descending"
+          },
+          {
+            text: "Triage status",
+            sort: true
+          },
+          {
+            text: "Speciality",
+            sort: true
+          }
+        ],
+        rows: rows
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}

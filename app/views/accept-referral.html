@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "radios/macro.njk" import radios %}
+{% from "fieldset/macro.njk" import fieldset %}
+{% from "hint/macro.njk" import hint %}
+{% from "textarea/macro.njk" import textarea %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+{% set dummyNhsNumber = "999 123 4567" %}
+
+{% block beforeContent %}
+  {{ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "#",
+        text: "Referrals"
+      },
+      {
+        href: "#",
+        text: "Self referrals"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <form action="/accept-referral-answer" method="post" novalidate>
+
+        <!-- <h1 class="nhsuk-heading-xl">Accept self-referral</h1> -->
+
+        {{ radios({
+          idPrefix: "accept-referral-answer",
+          name:"acceptReferralAnswer",
+          value:data.acceptReferralAnswer,
+          fieldset: {
+            legend: {
+              heading: "Do you want to accept this self-referral into your service?",
+              size: "l"
+            }
+          },
+          inline: true,
+          items: [
+            {
+              value: "Yes",
+              text: "Yes"
+            },
+            {
+              value: "No",
+              text: "No"
+            }
+          ]
+        }) }}
+
+      </br>
+
+        {{ textarea({
+          label: {
+            text: "Comments for the patient (optional)"
+          },
+          label: {
+            heading: "Comments for the patient (optional)",
+            size: "m"
+          },
+          hint: {
+            text: "Clearly explain any next steps they need to take and include any relevant advice or signposting. 
+          Use clear, patient-friendly language, as this message will be shared directly with the patient"
+          },
+          id: "advice",
+          name: "advice"
+        }) }}
+
+        {{ textarea({
+          label: {
+            text: "Comments for the receiving clinician (optional)/triage comments"
+          },
+          label: {
+            heading: "Comments for the receiving clinician (optional)",
+            size: "m"
+          },
+          hint: {
+            text: "Enter any comments relevant to the receiving clinician, 
+            including important information about the referral, next steps, or appointments."
+          },
+          id: "advice",
+          name: "advice"
+        }) }}
+
+
+        {{ button({
+            text: "Continue",
+            href: "accept-cya.html"
+        }) }}
+        
+      </form>
+    </div>
+  </div>
+{% endblock %}

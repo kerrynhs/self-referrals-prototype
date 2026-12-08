@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "radios/macro.njk" import radios %}
+{% from "fieldset/macro.njk" import fieldset %}
+{% from "hint/macro.njk" import hint %}
+{% from "textarea/macro.njk" import textarea %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+{% set dummyNhsNumber = "999 123 4567" %}
+
+{% block beforeContent %}
+  {{ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "#",
+        text: "Referrals"
+      },
+      {
+        href: "#",
+        text: "Self referrals"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+      {{ radios({
+        fieldset: {
+          legend: {
+            heading: "Why are you cancelling this self-referral?",
+            size: "l"
+          }
+        },
+        items: [
+          {
+            value: "option1",
+            text: "The service isn't appropriate for the patient"
+          },
+          {
+            value: "option2",
+            text: "The patient couldn't be contacted"
+          },
+          {
+            value: "option3",
+            text: "The patient has changed their mind and no longer wants to be referred"
+          },
+          {
+            value: "option4",
+            text: "This is a duplicate of an existing self-referral for the patient"
+          },
+          {
+            value: "option5",
+            text: "Other"
+          }
+        ]
+      }) }}
+
+      </br>
+
+      {{ textarea({
+        label: {
+          text: "Advice for the patient"
+        },
+        label: {
+          heading: "Advice for the patient",
+          size: "m"
+        },
+        hint: {
+          text: "Enter a message for the patient explaining why their referral has been declined. 
+          Clearly explain any next steps they need to take and include any relevant advice or signposting. 
+          Use clear, patient-friendly language, as this message will be shared directly with the patient."
+        },
+        id: "advice",
+        name: "advice"
+      }) }}
+
+      {{ button({
+          text: "Continue"
+      }) }}
+
+      
+    </div>
+  </div>
+{% endblock %}

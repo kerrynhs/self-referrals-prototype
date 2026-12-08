@@ -4,3 +4,86 @@
 );
 
 // Add your custom CSS/Sass styles below.
+
+// Select action menu
+@import "app/assets/sass/components/_referral-action-menu.scss";
+
+// Timeline
+
+// Self-referral history timeline
+
+.referral-timeline {
+  list-style: none;
+  margin: nhsuk-spacing(7) 0;
+  padding: 0 0 0 nhsuk-spacing(3);
+
+  border-left: 4px solid $color_nhsuk-blue;
+}
+
+.referral-timeline__item {
+  position: relative;
+
+  margin: 0;
+  padding: 0 0 nhsuk-spacing(4) 0;
+
+  list-style: none;
+}
+
+// Horizontal markers
+
+.referral-timeline__item::before {
+  content: "";
+
+  position: absolute;
+
+  left: -16px;
+  top: 9px;
+
+  width: 12px;
+  height: 4px;
+
+  background-color: $color_nhsuk-blue;
+}
+
+// Event title
+
+.referral-timeline__event {
+  margin-bottom: nhsuk-spacing(3);
+
+  color: #4c6272;
+  
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.referral-timeline__event a {
+  font-weight: 700;
+}
+
+// Date
+
+.referral-timeline__date {
+  margin: 0;
+
+  color: #4c6272;
+
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+// Remove extra space after last event
+
+.referral-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+// Mobile adjustments
+
+@media (max-width: 640px) {
+
+  .referral-timeline__event,
+  .referral-timeline__date {
+    font-size: 16px;
+  }
+
+}

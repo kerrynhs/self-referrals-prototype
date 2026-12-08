@@ -1,0 +1,226 @@
+{% extends "layout.html" %}
+
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "inset-text/macro.njk" import insetText %}
+{% from "card/macro.njk" import card %}
+{% from "tables/macro.njk" import table %}
+{% from "back-link/macro.njk" import backLink %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+{% set dummyNhsNumber = "999 123 4567" %}
+
+{% block beforeContent %}
+
+{{ backLink({
+  href: "javascript:history.back()",
+  text: "Back"
+}) }}
+
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+
+      <h1 class="nhsuk-heading-xl">Referral history</h1>
+
+      <div class="nhsuk-form-group">
+
+          <fieldset class="nhsuk-fieldset">
+
+            <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--m">
+              Sort by:
+            </legend>
+
+            <div class="nhsuk-radios nhsuk-radios--inline">
+
+              <div class="nhsuk-radios__item">
+                <input
+                  class="nhsuk-radios__input"
+                  id="sort-oldest"
+                  name="sort"
+                  type="radio"
+                  value="oldest"
+                  checked
+                >
+
+                <label
+                  class="nhsuk-label nhsuk-radios__label"
+                  for="sort-oldest"
+                >
+                  Oldest first
+                </label>
+              </div>
+
+              <div class="nhsuk-radios__item">
+                <input
+                  class="nhsuk-radios__input"
+                  id="sort-newest"
+                  name="sort"
+                  type="radio"
+                  value="newest"
+                >
+
+                <label
+                  class="nhsuk-label nhsuk-radios__label"
+                  for="sort-newest"
+                >
+                  Newest first
+                </label>
+              </div>
+
+            </div>
+
+          </fieldset>
+
+        </div>
+
+        <!-- Self-referral timeline -->
+
+        <ol class="referral-timeline" id="referral-timeline">
+
+          <li class="referral-timeline__item">
+
+            <p class="referral-timeline__event">
+              <a href="/self-referral-created">
+                Self-referral created
+              </a>
+              <span> by Patient</span>
+            </p>
+
+            <p class="referral-timeline__date">
+              02 Feb 2024 at 09:41
+            </p>
+
+          </li>
+
+          <li class="referral-timeline__item">
+
+            <p class="referral-timeline__event">
+              <a href="/self-referral-reviewed">
+                Self-referral reviewed
+              </a>
+              <span>by Service provider admin</span>
+            </p>
+
+            <p class="referral-timeline__date">
+              02 Feb 2024 at 11:02
+            </p>
+
+          </li>
+
+          <li class="referral-timeline__item">
+
+            <p class="referral-timeline__event">
+              <a href="/request-more-information">
+                Request for more information submitted
+              </a>
+              <span>by Service provider admin</span>
+            </p>
+
+            <p class="referral-timeline__date">
+              02 Feb 2024 at 11:25
+            </p>
+
+          </li>
+
+          <li class="referral-timeline__item">
+
+            <p class="referral-timeline__event">
+              <a href="/more-information-provided">
+                More information provided
+              </a>
+              <span>by Patient</span>
+            </p>
+
+            <p class="referral-timeline__date">
+              03 Feb 2024 at 13:11
+            </p>
+
+          </li>
+
+          <li class="referral-timeline__item">
+
+            <p class="referral-timeline__event">
+              <a href="/self-referral-triaged">
+                Self-referral triaged
+              </a>
+              <span>by Service provider clinician</span>
+            </p>
+
+            <p class="referral-timeline__date">
+              03 Feb 2024 at 16:43
+            </p>
+
+          </li>
+
+          <li class="referral-timeline__item">
+
+            <p class="referral-timeline__event">
+              <a href="/appointment-booked">
+                Appointment booked
+              </a>
+              <span>by Booking manager</span>
+            </p>
+
+            <p class="referral-timeline__date">
+              04 Feb 2024 at 14:00
+            </p>
+
+          </li>
+
+        </ol>
+
+        <!-- Back to top -->
+
+        <p class="nhsuk-u-margin-top-7">
+          <a href="#maincontent" class="nhsuk-back-to-top__link">
+            <span aria-hidden="true">↑</span>
+            Back to top
+          </a>
+        </p>
+
+    </div>
+  </div>
+{% endblock %}
+
+{% block pageScripts %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    const timeline = document.getElementById('referral-timeline');
+
+    const originalItems = Array.from(timeline.children);
+
+    const oldestRadio = document.getElementById('sort-oldest');
+    const newestRadio = document.getElementById('sort-newest');
+
+    function sortTimeline(order) {
+
+      const items = [...originalItems];
+
+      if (order === 'newest') {
+        items.reverse();
+      }
+
+      items.forEach(function (item) {
+        timeline.appendChild(item);
+      });
+
+    }
+
+    oldestRadio.addEventListener('change', function () {
+      sortTimeline('oldest');
+    });
+
+    newestRadio.addEventListener('change', function () {
+      sortTimeline('newest');
+    });
+
+  });
+</script>
+
+{% endblock %}

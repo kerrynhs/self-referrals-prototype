@@ -1,0 +1,238 @@
+{% extends "layout.html" %}
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "details/macro.njk" import details %}
+{% from "app/views/components/select-action-menu/macro.njk" import referralActionMenu %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+
+<!-- <a href="javascript:history.back()" class="nhsuk-back-link">
+  Go back
+</a> -->
+
+{% block beforeContent %}
+
+{{ backLink({
+  href: "javascript:history.back()",
+  text: "Back"
+}) }}
+
+{% endblock %}
+
+{% block content %}
+
+<h1 class="nhsuk-heading-xl">
+  Self-referral summary
+</h1>
+
+<p>
+  <a href="#">Download summary</a></br>
+  <a href="#">Email self-referral information</a></br>
+  <a href="#">Print self-referral information</a>
+</p>
+
+<hr>
+
+<div class="nhsuk-grid-row">
+
+  <!-- LEFT SIDEBAR -->
+
+  <div class="nhsuk-grid-column-one-quarter">
+
+    <h3 class="nhsuk-heading-xs">
+      Referral details
+    </h3>
+
+    <p>
+      <b>Priority</b>
+      <br>
+      <medium>Routine</medium>
+    </p>
+
+    <p>
+      <b>Speciality</b>
+      <br>
+      <medium>MSK Physiotherapy</medium>
+    </p>
+
+    <hr>
+
+    <h3 class="nhsuk-heading-xs">
+      Related information
+    </h3>
+
+    <p>
+      <a href="referral-history">
+        Referral history
+      </a>
+    </p>
+
+    <hr>
+
+    <h3 class="nhsuk-heading-xs">
+      Previous referrals
+    </h3>
+
+    <p>
+      <a href="#">0004 4914 5958</a><br>
+      <small>14-Feb-2024 at 00:00</small>
+    </p>
+
+    <p>
+      <a href="#">0004 2703 9261</a><br>
+      <small>12-Jan-2024 at 09:00</small>
+    </p>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+
+  <div class="nhsuk-grid-column-three-quarters">
+
+
+    <div class="nhsuk-grid-row">
+
+      <div class="nhsuk-grid-column-two-thirds">
+
+        <h3 class="nhsuk-heading-s">
+          Status
+        </h3>
+
+        <strong class="nhsuk-tag nhsuk-tag--white">
+          Awaiting triage
+        </strong>
+
+      </div>
+
+      <div class="nhsuk-grid-column-one-third">
+
+        <!-- {{ button({
+          text: "Select action",
+          classes: "nhsuk-button"
+        }) }} -->
+
+        {{ referralActionMenu() }}
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <div class="nhsuk-grid-row">
+
+      <div class="nhsuk-grid-column-one-third">
+
+        <h3 class="nhsuk-heading-s">
+          Service
+        </h3>
+
+      </div>
+
+      <div class="nhsuk-grid-column-two-thirds">
+
+        <span class="nhsuk-tag nhsuk-tag--blue nhsuk-u-font-size-16">
+          Triage
+        </span>
+
+        <p class="nhsuk-u-margin-top-2">
+          <strong>WOODSEND HOSPITAL</strong><br>
+          <a href="#">
+            Cardiology Referral Assessment - Breast cancer - Woodsend Hospital
+          </a>
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <div class="nhsuk-grid-row">
+
+      <div class="nhsuk-grid-column-one-third">
+
+        <h3 class="nhsuk-heading-s">
+          Additional information
+        </h3>
+
+      </div>
+
+      <div class="nhsuk-grid-column-two-thirds">
+
+        <p>
+          This self-referral is awaiting review. Review the patient's
+          information, then accept or reject the self-referral.
+          The service should contact the patient by Friday 24 September 2024.
+          If not contacted they can call 0127893456.
+        </p>
+
+        <a href="#">
+          Show more
+        </a>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <h2 class="nhsuk-heading-m">
+      Self-referral information
+    </h2>
+
+    <h3 class="nhsuk-heading-s">
+      Information provided by the patient
+    </h3>
+
+    {{ details({
+      text: "Self-referral overview",
+      HTML: "
+        <p>Summary of symptoms and referral reason.</p>
+      "
+    }) }}
+
+    {{ details({
+      text: 'Patient information',
+      HTML: '
+        <p>Patient demographics and contact information.</p>
+      '
+    }) }}
+
+    {{ details({
+      text: 'Patient submitted questionnaire',
+      HTML: '
+        <p>Questionnaire responses entered during self-referral.</p>
+      '
+    }) }}
+
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6">
+      Attachments
+    </h2>
+
+    <p>
+      Files will be scanned for viruses and only available for
+      download if successful.
+      <br>
+      If not successful or the file is not supported,
+      contact the person who uploaded the file.
+    </p>
+
+    <p>
+      <a href="#">
+        Refresh status
+      </a>
+    </p>
+
+    <p>
+      <a href="#">
+        Download all available files (1)
+      </a>
+    </p>
+
+  </div>
+
+</div>
+
+{% endblock %}

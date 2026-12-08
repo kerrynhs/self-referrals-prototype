@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "inset-text/macro.njk" import insetText %}
+{% from "card/macro.njk" import card %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+{% set dummyNhsNumber = "999 123 4567" %}
+
+{% block beforeContent %}
+  {{ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "#",
+        text: "Referrals"
+      },
+      {
+        href: "#",
+        text: "Self referrals"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+
+      <h1 class="nhsuk-heading-xl">Open self-referrals</h1>
+      <p>Provider organisation: CHAPELTOWN INTEGRATED CARE BOARD (ICB-CT01)</p>
+      <p>You can only manage self-referrals in your provider organisation.</p>
+
+      <hr>
+      
+    </div>
+  </div>
+{% endblock %}

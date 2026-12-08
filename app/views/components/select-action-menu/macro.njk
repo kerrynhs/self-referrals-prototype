@@ -1,0 +1,36 @@
+{% macro referralActionMenu() %}
+
+<details class="action-menu">
+  <summary class="nhsuk-button action-menu__button">
+    Select action
+    <span class="action-menu__chevron">▼</span>
+  </summary>
+
+  <div class="action-menu__content">
+
+    <ul class="nhsuk-list action-menu__list">
+
+      <li>
+        <a href="/accept-referral">
+          Accept
+        </a>
+      </li>
+
+      <li>
+        <a href="/reject-referral">
+          Reject
+        </a>
+      </li>
+
+      <li>
+        <a href="/redirect-referral">
+          Redirect
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+</details>
+
+{% endmacro %}

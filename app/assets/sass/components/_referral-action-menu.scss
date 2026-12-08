@@ -1,0 +1,49 @@
+.action-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.action-menu__button {
+  margin-bottom: 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.action-menu__button::-webkit-details-marker {
+  display: none;
+}
+
+.action-menu__chevron {
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+.action-menu__content {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid #d8dde0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.action-menu__list {
+  margin: 0;
+  padding: 0;
+}
+
+.action-menu__list li {
+  margin: 0;
+}
+
+.action-menu__list a {
+  display: block;
+  padding: 12px 16px;
+  text-decoration: none;
+}
+
+.action-menu__list a:hover {
+  background: #f0f4f5;
+}

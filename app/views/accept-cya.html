@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "summary-list/macro.njk" import summaryList %}
+
+{% block beforeContent %}
+  {{ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "#",
+        text: "Referrals"
+      },
+      {
+        href: "#",
+        text: "Self referrals"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+      <h1 class="nhsuk-heading-l">Check your answers before accepting this self-referral</h1>
+
+      {{ summaryList({
+        rows: [
+          {
+            key: {
+              text: "Do you want to accept this self-referral into your service?"
+            },
+            value: {
+              text: data["acceptReferralAnswer"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "NHS number"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Comments for the receiving clinician"
+            },
+            value: {
+              text: "Kevin Francis"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "name"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <h2 class="nhsuk-heading-m">
+        What happens next
+      </h2>
+
+      <p>
+        The patient will be notified that their referral has been accepted. They will now receive an invitation to book their first appointment. They can choose from available slots via the NHS booking system.
+      </p>
+
+      <form action="/form-handler" method="post" novalidate>
+        {{ button({
+          text: "Confirm and accept"
+        }) }}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
