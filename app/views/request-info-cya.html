@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "summary-list/macro.njk" import summaryList %}
+
+{% block beforeContent %}
+
+{{ backLink({
+  href: "javascript:history.back()",
+  text: "Back"
+}) }}
+
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+      <h1 class="nhsuk-heading-l">Check your answers before sending request</h1>
+
+      {{ summaryList({
+        rows: [
+          {
+            key: {
+              text: "Message for the patient"
+            },
+            value: {
+              text: data["patientMessage"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "NHS number"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Response deadline"
+            },
+            value: {
+              text: data["responseDeadline"]
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "name"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <h2 class="nhsuk-heading-m">
+        What happens next
+      </h2>
+
+      <p>
+        The patient will receive a notification asking them to provide the requested information. 
+      </p>
+
+      <form action="/form-handler" method="post" novalidate>
+        {{ button({
+          text: "Confirm and send request"
+        }) }}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

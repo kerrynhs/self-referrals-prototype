@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "radios/macro.njk" import radios %}
+{% from "fieldset/macro.njk" import fieldset %}
+{% from "hint/macro.njk" import hint %}
+{% from "textarea/macro.njk" import textarea %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+{% set dummyNhsNumber = "999 123 4567" %}
+
+{% block beforeContent %}
+
+{{ backLink({
+  href: "javascript:history.back()",
+  text: "Back"
+}) }}
+
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <form action="/formhandler" method="post" novalidate>
+
+        <h1 class="nhsuk-heading-l">Add activity to this self-referral</h1>
+
+        <p>Add an activity, such as a note, clinical information or contact with the patient to this self-referral. This will be visible to other clinicians and admins.</p>
+
+        <details class="nhsuk-details" open="">
+          <summary class="nhsuk-details__summary">
+            <span class="nhsuk-details__summary-text">Referral details</span>
+          </summary>
+          <div class="nhsuk-details__text">
+            <ul class="nhsuk-list">
+              <li><strong>Patient name:</strong> John Doe</li>
+              <li><strong>NHS number:</strong> 485 777 3456</li>
+              <li><strong>Referral reference number:</strong> 0002 1145 8915</li>
+            </ul>
+          </div>
+        </details>
+
+
+      </br>
+
+        {{ textarea({
+          label: {
+            heading: "Enter comment",
+            size: "s"
+          },
+          hint: {
+            text: "Enter comments or activity about this patients referral."
+          },
+          id: "advice",
+          name: "advice"
+        }) }}
+
+        {% from "file-upload/macro.njk" import fileUpload %}
+
+        <label class="nhsuk-label nhsuk-label--s nhsuk-u-margin-bottom-1">Upload a file (optional)</label>
+        <div class="nhsuk-hint nhsuk-u-margin-bottom-3">
+          You can upload a file to add to this self-referral. This could be a document, image or other file type.
+        </div>
+
+        <div class="nhsuk-form-group nhsuk-file-upload" data-module="nhsuk-file-upload">
+         <input class="nhsuk-file-upload__input" id="file-hint" name="file-hint" type="file">
+      </div>
+
+              {{ fileUpload({
+          label: {
+            heading: "Choose a file to upload",
+            size: "s"
+          },
+          name: "file-hint"
+        }) }}
+
+
+        {{ button({
+            text: "Continue",
+            href: "add-activity-cya.html"
+        }) }}
+        
+      </form>
+    </div>
+  </div>
+{% endblock %}

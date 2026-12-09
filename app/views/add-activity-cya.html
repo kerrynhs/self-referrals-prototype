@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "summary-list/macro.njk" import summaryList %}
+
+{% block beforeContent %}
+
+{{ backLink({
+  href: "javascript:history.back()",
+  text: "Back"
+}) }}
+
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+      <h1 class="nhsuk-heading-l">Review your comments before adding to this self-referral</h1>
+
+        <details class="nhsuk-details" open="">
+          <summary class="nhsuk-details__summary">
+            <span class="nhsuk-details__summary-text">Referral details</span>
+          </summary>
+          <div class="nhsuk-details__text">
+            <ul class="nhsuk-list">
+              <li><strong>Patient name:</strong> John Doe</li>
+              <li><strong>NHS number:</strong> 485 777 3456</li>
+              <li><strong>Referral reference number:</strong> 0002 1145 8915</li>
+            </ul>
+          </div>
+        </details>
+
+      <h2 class="nhsuk-heading-m">Summary</h2>
+
+      {{ summaryList({
+        rows: [
+          {
+            key: {
+              text: "Comment or activity"
+            },
+            value: {
+              text: "I was able to get into contact with the patient and received the necessary information.
+              The patient has never been referred for support for this issue. Attached is their previous medications."
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "NHS number"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Attachments"
+            },
+            value: {
+              text: "medication_list.docx"
+            },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Change",
+                  visuallyHiddenText: "name"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <form action="/sr-overview" method="post" novalidate>
+        {{ button({
+          text: "Confirm and add"
+        }) }}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

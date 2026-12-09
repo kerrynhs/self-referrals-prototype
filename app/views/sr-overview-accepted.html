@@ -1,0 +1,460 @@
+{% extends "layout.html" %}
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "details/macro.njk" import details %}
+{% from "app/views/components/select-action-menu/macro.njk" import referralActionMenu %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+
+<!-- <a href="javascript:history.back()" class="nhsuk-back-link">
+  Go back
+</a> -->
+
+{% block beforeContent %}
+
+{{ backLink({
+  href: "javascript:history.back()",
+  text: "Back"
+}) }}
+
+{% endblock %}
+
+{% block content %}
+
+<h1 class="nhsuk-heading-xl">
+  Self-referral summary
+</h1>
+
+<div class="clinical-success" role="status">
+  <div class="clinical-success__icon" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="17" stroke="#347C46" stroke-width="3.5"/>
+      <path d="M11 20L17 26L29 14" stroke="#347C46" stroke-width="3.5"
+        stroke-linecap="square" stroke-linejoin="miter"/>
+    </svg>
+  </div>
+
+  <div class="clinical-success__content">
+    <h2 class="nhsuk-heading-m">
+      Referral accepted
+    </h2>
+
+    <p class="nhsuk-body">
+      Book an appointment for the patient.
+    </p>
+  </div>
+</div>
+
+<p>
+  <a href="#">Download summary</a></br>
+  <a href="#">Email self-referral information</a></br>
+  <a href="#">Print self-referral information</a>
+</p>
+
+<hr>
+
+<div class="nhsuk-grid-row">
+
+  <!-- LEFT SIDEBAR -->
+
+  <div class="nhsuk-grid-column-one-quarter">
+
+    <h3 class="nhsuk-heading-xs">
+      Referral overview
+    </h3>
+
+    <p>
+      <b>Priority</b>
+      <br>
+      <medium>Routine</medium>
+    </p>
+
+    <p>
+      <b>Speciality</b>
+      <br>
+      <medium>MSK Physiotherapy</medium>
+    </p>
+
+    <hr>
+
+    <h3 class="nhsuk-heading-xs">
+      Related information
+    </h3>
+
+    <p>
+      <a href="referral-history">
+        Referral history
+      </a>
+    </br>
+       <a href="referral-history">
+        Referral notes
+      </a>
+    </p>
+
+    <hr>
+
+    <h3 class="nhsuk-heading-xs">
+      Previous referrals for this patient
+    </h3>
+
+    <p>
+      <a href="#">0004 4914 5958</a><br>
+      <small>14-Feb-2024 at 00:00</small>
+    </p>
+
+    <p>
+      <a href="#">0004 2703 9261</a><br>
+      <small>12-Jan-2024 at 09:00</small>
+    </p>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+
+  <div class="nhsuk-grid-column-three-quarters">
+
+
+    <div class="nhsuk-grid-row">
+
+      <div class="nhsuk-grid-column-one-third">
+
+        <h3 class="nhsuk-heading-s">
+          Status
+        </h3>
+
+      </div>
+
+      <div class="nhsuk-grid-column-one-third">
+
+
+        <strong class="nhsuk-tag nhsuk-tag--green nhsuk-u-font-size-16">
+          Accepted
+        </strong>
+
+      </div>
+
+      <div class="nhsuk-grid-column-one-third">
+
+        <!-- {{ button({
+          text: "Select action",
+          classes: "nhsuk-button"
+        }) }} -->
+
+        {{ referralActionMenu() }}
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <div class="nhsuk-grid-row">
+
+      <div class="nhsuk-grid-column-one-third">
+
+        <h3 class="nhsuk-heading-s">
+          Service
+        </h3>
+
+      </div>
+
+      <div class="nhsuk-grid-column-two-thirds">
+
+        <!-- <span class="nhsuk-tag nhsuk-tag--blue nhsuk-u-font-size-16">
+          Triage
+        </span> -->
+
+        <p class="nhsuk-u-margin-top-2">
+          <strong>WOODSEND HOSPITAL</strong><br>
+          <a href="#">
+            Referral Assessment - Breast cancer - Woodsend Hospital
+          </a>
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <div class="nhsuk-grid-row">
+
+      <div class="nhsuk-grid-column-one-third">
+
+        <h3 class="nhsuk-heading-s">
+          Additional information
+        </h3>
+
+      </div>
+
+      <div class="nhsuk-grid-column-two-thirds">
+
+        <p>
+          This self-referral is awaiting review. Review the patient's
+          information, then accept or reject the self-referral.
+          The service should contact the patient by Friday 24 September 2024.
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <h2 class="nhsuk-heading-m">
+      Self-referral information
+    </h2>
+
+    <details class="nhsuk-details" open="">
+      <summary class="nhsuk-details__summary">
+        <span class="nhsuk-details__summary-text">Referral details</span>
+      </summary>
+      <div class="nhsuk-details__text">
+        <ul class="nhsuk-list">
+          <li><strong>Referral reference number:</strong> 0002 1145 8915
+          <li><strong>Date received:</strong> 7 December 2026</li>
+          <li><strong>Service referred to:</strong> Referral Assessment - Breast cancer - Woodsend Hospital</li>
+          <li><strong>Priority:</strong> 2 week wait</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="nhsuk-details" open="">
+          <summary class="nhsuk-details__summary">
+            <span class="nhsuk-details__summary-text">Patient details</span>
+          </summary>
+          <div class="nhsuk-details__text">
+            <ul class="nhsuk-list">
+              <li><strong>Name:</strong> PATEL, Sarah</li>
+              <li><strong>Date of birth:</strong> 8 June 1992</li>
+              <li><strong>Age:</strong> 32</li>
+              <li><strong>Sex:</strong> Female</li>
+              <li><strong>NHS number:</strong> 999 000 12347</li>
+              <li><strong>Address:</strong> 24 Willow Street, London, SW1A 2AA</li>
+              <li><strong>Phone:</strong> 07720 234567</li>
+              <li><strong>Email:</strong> sarah.patel@mail.co.uk</li>
+            </ul>
+          </div>
+      </details>
+
+    <details class="nhsuk-details" open="">
+          <summary class="nhsuk-details__summary">
+            <span class="nhsuk-details__summary-text">GP details</span>
+          </summary>
+          <div class="nhsuk-details__text">
+            <ul class="nhsuk-list">
+              <li><strong>GP name:</strong> Oakwood Medical Centre</li>
+              <li><strong>Practice address:</strong> 42 Meadow Lane, London, SW4 3AB</li>
+              <li><strong>Practice telephone:</strong> 01632 960456</li>
+              <li><strong>Email:</strong> oakwood.practice@mail.co.uk</li>
+            </ul>
+          </div>
+      </details>
+
+
+
+    <h3 class="nhsuk-heading-s">
+      Information provided in the self-referral
+    </h3>
+
+    <details class="nhsuk-details nhsuk-expander">
+          <summary class="nhsuk-details__summary">
+            <span class="nhsuk-details__summary-text">Consultation summary</span>
+          </summary>
+          <div class="nhsuk-details__text">
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">The individual had one or more breast lumps.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">The patient has previously been diagnosed with cancer.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">The patient has previously had breast cancer.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">The patient would like an interpreter at the clinic.</p>
+          </div>
+    </details>
+
+      <details class="nhsuk-details nhsuk-expander">
+          <summary class="nhsuk-details__summary">
+            <span class="nhsuk-details__summary-text">Pathway Assessment</span>
+          </summary>
+          <div class="nhsuk-details__text">
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">No the skin on the torso did not feel cold.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">There was no breast pain.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">There was no nipple discharge.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">There was no possibility of pregnancy.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">There was no fever at the time of assessment or within the previous 12 hours.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">The individual had not given birth within the previous 2 years.</p>
+          </div>
+    </details>
+
+      <details class="nhsuk-details nhsuk-expander">
+          <summary class="nhsuk-details__summary">
+            <span class="nhsuk-details__summary-text">Additional Information</span>
+          </summary>
+          <div class="nhsuk-details__text">
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">The patient would like the clinic to be discreet when calling.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">There is no immediate family history of breast or ovarian cancer.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">There is no close blood relative with a history of breast or ovarian cancer.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">The patient has never had an allergic reaction to local anaesthetics.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">The patient does not take blood thinning medicine.</p>
+            <p class="nhsuk-body nhsuk-u-secondary-text-colour">The patient does not need help to move.</p>
+          </div>
+    </details>
+
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6">
+      Attachments
+    </h2>
+
+    <!-- <p>
+      Files will be scanned for viruses and only available for
+      download if successful.
+      <br>
+      If not successful or the file is not supported,
+      contact the person who uploaded the file.
+    </p> -->
+    <!-- 
+    <p>
+      <a href="#">
+        Refresh status
+      </a>
+    </p> -->
+
+    <table class="nhsuk-table">
+          <thead class="nhsuk-table__head">
+            <tr class="nhsuk-table__row">
+              <th scope="col" class="nhsuk-table__header">File</th>
+              <th scope="col" class="nhsuk-table__header">Description</th>
+              <th scope="col" class="nhsuk-table__header">Added by</th>
+              <th scope="col" class="nhsuk-table__header">Date added</th>
+            </tr>
+          </thead>
+          <tbody class="nhsuk-table__body">
+            <tr class="nhsuk-table__row">
+              <td class="nhsuk-table__cell"><a href="#">referral-report.pdf</a></td>
+              <td class="nhsuk-table__cell">Referral report</td>
+              <td class="nhsuk-table__cell">NHS 111</td>
+              <td class="nhsuk-table__cell">7 June 2026</td>
+            </tr>
+          </tbody>
+          <tbody class="nhsuk-table__body">
+            <tr class="nhsuk-table__row">
+              <td class="nhsuk-table__cell"><a href="#">medication-list.docx</a></td>
+              <td class="nhsuk-table__cell">Current medication list</td>
+              <td class="nhsuk-table__cell">BRUNDLE, Seth</td>
+              <td class="nhsuk-table__cell">9 June 2026</td>
+            </tr>
+          </tbody>
+    </table>
+
+    <p>
+      <a href="#">
+        Download all available files (1)
+      </a>
+    </p>
+
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6">
+      Provider activity
+    </h2>
+
+    <p>
+      <a href="/add-activity">
+        + Add an activity
+      </a>
+    </p>
+
+    <div class="nhsuk-card">
+     <div class="nhsuk-card__content">
+
+      <h3 class="nhsuk-heading-s">
+        Triage outcome added by BRUNDLE, Seth at ORGNAME on 25-Sep-2024 at 09:34
+      </h3>
+
+      <dl class="nhsuk-summary-list">
+        <div class="nhsuk-summary-list__row">
+          <dt class="nhsuk-summary-list__key">
+            Review outcome
+          </dt>
+          <dd class="nhsuk-summary-list__value">
+            Self-referral accepted
+          </dd>
+        </div>
+
+        <div class="nhsuk-summary-list__row">
+          <dt class="nhsuk-summary-list__key">
+            Comments
+          </dt>
+          <dd class="nhsuk-summary-list__value">
+            The patient has been reached out to book an appointment.
+            They should carry out the prescribed exercises ahead of their appointment.
+          </dd>
+        </div>
+      </dl>
+    </div>
+    </div>
+
+    <div class="nhsuk-card">
+      <div class="nhsuk-card__content">
+
+      <h3 class="nhsuk-heading-s">
+        Activity added by BRUNDLE, Seth at ORGNAME on 24-Sep-2024 at 09:34
+      </h3>
+
+      <p class="nhsuk-body">
+        I was able to get into contact with the patient and received the necessary information.
+      </p>
+
+      <p class="nhsuk-body">
+        The patient has never been referred for support for this issue.
+        Attached is their previous medications.
+      </p>
+
+      <details class="nhsuk-details">
+        <summary class="nhsuk-details__summary">
+          <span class="nhsuk-details__summary-text">
+            Show attachments
+          </span>
+        </summary>
+
+        <div class="nhsuk-details__text">
+          <h4 class="nhsuk-heading-s">Uploaded files</h4>
+
+          <table class="nhsuk-table">
+            <thead class="nhsuk-table__head">
+              <tr>
+                <th scope="col" class="nhsuk-table__header">File</th>
+                <th scope="col" class="nhsuk-table__header">Description</th>
+                <th scope="col" class="nhsuk-table__header">Added by</th>
+              </tr>
+            </thead>
+
+            <tbody class="nhsuk-table__body">
+              <tr class="nhsuk-table__row">
+                <td class="nhsuk-table__cell">medication_list.docx</td>
+                <td class="nhsuk-table__cell">Current medication list</td>
+                <td class="nhsuk-table__cell">BRUNDLE, Seth</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="nhsuk-card">
+    <div class="nhsuk-card__content">
+
+      <h3 class="nhsuk-heading-s">
+        Activity added by an admin at ORGNAME on 20-Sep-2024 at 10:30
+      </h3>
+
+      <p class="nhsuk-body">
+        I tried to contact the patient to ask for more information about their
+        condition and previous medical history but couldn't reach them.
+      </p>
+
+    </div>
+  </div>
+
+    
+  </div>
+
+</div>
+
+{% endblock %}

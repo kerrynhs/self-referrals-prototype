@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "radios/macro.njk" import radios %}
+{% from "fieldset/macro.njk" import fieldset %}
+{% from "hint/macro.njk" import hint %}
+{% from "textarea/macro.njk" import textarea %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+{% set dummyNhsNumber = "999 123 4567" %}
+
+{% block beforeContent %}
+
+{{ backLink({
+  href: "javascript:history.back()",
+  text: "Back"
+}) }}
+
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <form action="/accept-referral-answer" method="post" novalidate>
+
+        <h1 class="nhsuk-heading-l">Request more information from the patient</h1>
+
+        <p>The patient will receive a notification asking them to provide the requested information.</p>
+
+      </br>
+
+        {{ textarea({
+          label: {
+            text: "Message for the patient"
+          },
+          label: {
+            heading: "Message for the patient",
+            size: "m"
+          },
+          hint: {
+            text: "Describe what additional information you need from the patient. 
+            This message will be sent directly to the patient via their registered email and NHS App."
+          },
+          id: "advice",
+          name: "advice"
+        }) }}
+
+        {% from "select/macro.njk" import select %}
+
+        {{ select({
+          label: {
+            heading: "Response deadline",
+            size: "m"
+          },
+          id: "response-deadline",
+          name: "responseDeadline",
+          value: "Select a response deadline",
+          items: [
+            {
+              value: "1-day",
+              text: "1 day"
+            },
+            {
+              value: "2-days",
+              text: "2 days"
+            },
+            {
+              value: "3-days",
+              text: "3 days"
+            },
+            {
+              value: "4-days",
+              text: "4 days"
+            },
+            {
+              value: "5-days",
+              text: "5 days"
+            },
+            {
+              value: "6-days",
+              text: "6 days"
+            },
+            {
+              value: "7-days",
+              text: "7 days"
+            }
+          ]
+        }) }}
+
+        {{ input({
+          label: {
+            text: "Response deadline",
+            classes: "nhsuk-label--m",
+            isPageHeading: true
+          },
+          id: "deadline-days",
+          name: "deadlineDays",
+          width: 3,
+          inputmode: "numeric",
+          suffix: {
+            text: "days"
+          }
+        }) }}
+
+
+        {{ button({
+            text: "Continue",
+            href: "request-info-cya.html"
+        }) }}
+        
+      </form>
+    </div>
+  </div>
+{% endblock %}

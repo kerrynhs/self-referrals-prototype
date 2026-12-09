@@ -5,22 +5,12 @@
 {% from "summary-list/macro.njk" import summaryList %}
 
 {% block beforeContent %}
-  {{ breadcrumb({
-    items: [
-      {
-        href: "#",
-        text: "Home"
-      },
-      {
-        href: "#",
-        text: "Referrals"
-      },
-      {
-        href: "#",
-        text: "Self referrals"
-      }
-    ]
-  }) }}
+
+{{ backLink({
+  href: "javascript:history.back()",
+  text: "Back"
+}) }}
+
 {% endblock %}
 
 {% block content %}
@@ -36,7 +26,7 @@
               text: "Do you want to accept this self-referral into your service?"
             },
             value: {
-              text: data["acceptReferralAnswer"]
+              text: "Yes"
             },
             actions: {
               items: [
@@ -50,10 +40,10 @@
           },
           {
             key: {
-              text: "Comments for the receiving clinician"
+              text: "Triage comments"
             },
             value: {
-              text: "Kevin Francis"
+              text: "Book the patient in for an appointment"
             },
             actions: {
               items: [
@@ -73,10 +63,10 @@
       </h2>
 
       <p>
-        The patient will be notified that their referral has been accepted. They will now receive an invitation to book their first appointment. They can choose from available slots via the NHS booking system.
+        The patient will be notified that their referral has been accepted.
       </p>
 
-      <form action="/form-handler" method="post" novalidate>
+      <form action="/accept-confirmation" method="post" novalidate>
         {{ button({
           text: "Confirm and accept"
         }) }}

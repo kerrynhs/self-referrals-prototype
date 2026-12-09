@@ -87,3 +87,46 @@
   }
 
 }
+
+
+// For confirmation card
+
+.clinical-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  background-color: #ffffff;
+  border: 8px solid #007f3b;
+  padding: 32px;
+  margin-bottom: 32px;
+}
+
+.clinical-success__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.clinical-success__content {
+  flex: 1;
+}
+
+.clinical-success__content h2 {
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.clinical-success__content p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .clinical-success {
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .clinical-success__icon svg {
+    width: 32px;
+    height: 32px;
+  }
+}

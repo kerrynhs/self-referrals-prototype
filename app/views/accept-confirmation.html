@@ -3,6 +3,7 @@
 
 {% from "panel/macro.njk" import panel %}
 {% from "summary-list/macro.njk" import summaryList %}
+{% from "button/macro.njk" import button %}
 
 {% block content %}
   <div class="nhsuk-grid-row">
@@ -15,8 +16,7 @@
 
       <p>You have accepted the self-referral for PATEL, Anika (Ms).</p>
 
-      <p>If your provider system is integrated with ours, this referral will be updated automatically. 
-        If not, you will need to update your system manually.
+      <p>You can now book the patient in for an appointment in your provider system.
       </p>
 
       <p>
@@ -27,9 +27,13 @@
       <h2 class="nhsuk-heading-m">What happens next</h2>
 
       <p>The patient has been notified that their referral has been accepted. 
-        They will now receive an invitation to book their first appointment. 
-        They can choose from available slots via the NHS booking system.
+        Reach out to the patient if you need any further information or to arrange an appointment.
       </p>
+
+      {{ button({
+            text: "Back to overview",
+            href: "sr-overview-accepted.html"
+      }) }}
 
 
     </div>
